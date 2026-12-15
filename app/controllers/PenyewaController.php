@@ -23,7 +23,13 @@ class PenyewaController extends Controller
     {
         $this->autentikasi->wajibLogin();
 
-        $nilai = ['nama_penyewa' => '', 'jenis_penyewa' => '', 'no_hp' => '', 'no_identitas' => ''];
+        $nilai = [
+            'nama_penyewa' => '',
+            'jenis_penyewa' => '',
+            'jenis_kelamin' => '',
+            'no_hp' => '',
+            'no_identitas' => ''
+        ];
         $error = [];
         $pesanError = '';
 
@@ -38,6 +44,8 @@ class PenyewaController extends Controller
             } catch (ValidasiException $e) {
                 $error = $e->getErrors();
                 $nilai = $e->getData();
+            } catch (DataException $e) {
+                $pesanError = $e->getMessage();
             } catch (PDOException $e) {
                 error_log('[penyewa_form] ' . $e->getMessage());
                 $pesanError = 'Data tidak dapat disimpan saat ini. Silakan coba lagi.';
