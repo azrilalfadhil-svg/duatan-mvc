@@ -17,6 +17,20 @@
     </select>
     <?php if (isset($error['jenis_penyewa'])): ?><div class="pesan-field"><?= e($error['jenis_penyewa']) ?></div><?php endif; ?>
 
+    <label for="jenis_kelamin">Jenis Kelamin</label>
+    <select id="jenis_kelamin" name="jenis_kelamin">
+        <option value="">-- Pilih jenis kelamin --</option>
+        <option value="L" <?= ($nilai['jenis_kelamin'] ?? '') === 'L' ? 'selected' : '' ?>>
+            Laki-laki
+        </option>
+        <option value="P" <?= ($nilai['jenis_kelamin'] ?? '') === 'P' ? 'selected' : '' ?>>
+            Perempuan
+        </option>
+    </select>
+    <?php if (isset($error['jenis_kelamin'])): ?>
+        <div class="pesan-field"><?= e($error['jenis_kelamin']) ?></div>
+    <?php endif; ?>    
+
     <label for="no_hp">Nomor HP</label>
     <input type="text" id="no_hp" name="no_hp" maxlength="20" value="<?= e($nilai['no_hp']) ?>">
     <?php if (isset($error['no_hp'])): ?><div class="pesan-field"><?= e($error['no_hp']) ?></div><?php endif; ?>
