@@ -39,6 +39,7 @@ CREATE TABLE penyewa (
     id_penyewa VARCHAR(10) PRIMARY KEY,
     nama_penyewa VARCHAR(100) NOT NULL,
     jenis_penyewa VARCHAR(50),
+    jenis_kelamin ENUM('L','P') NULL,
     no_hp VARCHAR(20),
     no_identitas VARCHAR(30) UNIQUE
 ) ENGINE=InnoDB;
