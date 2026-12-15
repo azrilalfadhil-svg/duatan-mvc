@@ -5,7 +5,14 @@
 
 <table>
     <thead>
-        <tr><th>ID</th><th>Nama Penyewa</th><th>Jenis</th><th>No. HP</th><th>No. Identitas</th></tr>
+        <tr>
+            <th>ID</th>
+            <th>Nama Penyewa</th>
+            <th>Jenis</th>
+            <th>Jenis Kelamin</th>
+            <th>No. HP</th>
+            <th>No. Identitas</th>
+        </tr>
     </thead>
     <tbody>
         <?php foreach ($daftar as $row): ?>
@@ -13,10 +20,17 @@
             <td><?= e($row['id_penyewa']) ?></td>
             <td><?= e($row['nama_penyewa']) ?></td>
             <td><?= e($row['jenis_penyewa']) ?></td>
+            <td>
+                <?= e(
+                    ($row['jenis_kelamin'] ?? '') === 'L'
+                    ? 'Laki-laki'
+                    : (($row['jenis_kelamin'] ?? '') === 'P' ? 'Perempuan' : '-')
+                ) ?>
+            </td>
             <td><?= e($row['no_hp']) ?></td>
             <td><?= e($row['no_identitas']) ?></td>
         </tr>
         <?php endforeach; ?>
-        <?php if (!$daftar): ?><tr><td colspan="5">Belum ada data.</td></tr><?php endif; ?>
+        <?php if (!$daftar): ?><tr><td colspan="6">Belum ada data.</td></tr><?php endif; ?>
     </tbody>
 </table>
