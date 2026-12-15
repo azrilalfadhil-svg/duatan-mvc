@@ -1,0 +1,22 @@
+<h2>Data Penyewa</h2>
+<?php if ($pesanError !== ''): ?><div class="alert alert-error"><?= e($pesanError) ?></div><?php endif; ?>
+
+<a href="penyewa_form.php" class="btn-tambah">+ Tambah Penyewa</a>
+
+<table>
+    <thead>
+        <tr><th>ID</th><th>Nama Penyewa</th><th>Jenis</th><th>No. HP</th><th>No. Identitas</th></tr>
+    </thead>
+    <tbody>
+        <?php foreach ($daftar as $row): ?>
+        <tr>
+            <td><?= e($row['id_penyewa']) ?></td>
+            <td><?= e($row['nama_penyewa']) ?></td>
+            <td><?= e($row['jenis_penyewa']) ?></td>
+            <td><?= e($row['no_hp']) ?></td>
+            <td><?= e($row['no_identitas']) ?></td>
+        </tr>
+        <?php endforeach; ?>
+        <?php if (!$daftar): ?><tr><td colspan="5">Belum ada data.</td></tr><?php endif; ?>
+    </tbody>
+</table>
