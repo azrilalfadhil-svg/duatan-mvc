@@ -101,9 +101,9 @@ CREATE TABLE pembayaran (
 -- =========================================================
 -- 8. CONTOH DATA TIPE KAMAR
 INSERT INTO tipe_kamar (id_tipe, nama_tipe, fasilitas_kamar, harga_standar, gambar) VALUES
-('TP001', 'Tipe 1', 'Kasur, TV, meja kerja, AC', 2000000, 'tipe1.jpg'),
-('TP002', 'Tipe 2', 'Kasur, TV, meja kerja, AC, sofa', 2500000, 'tipe2.jpg'),
-('TP003', 'Tipe 3', 'Kasur, TV, meja kerja, AC, sofa, dapur', 3000000, 'tipe3.jpg');
+('TP001', 'Tipe 1', 'Kasur, TV, meja kerja, AC', 2000000, 'tipe1.png'),
+('TP002', 'Tipe 2', 'Kasur, TV, meja kerja, AC, sofa', 2500000, 'tipe2.png'),
+('TP003', 'Tipe 3', 'Kasur, TV, meja kerja, AC, sofa, dapur', 3000000, 'tipe3.png');
 
 -- 9. CONTOH DATA KAMAR (33 kamar)
 INSERT INTO kamar (id_kamar, id_tipe, nomor_kamar, harga_sewa) VALUES
