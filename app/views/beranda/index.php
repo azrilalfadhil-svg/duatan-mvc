@@ -39,9 +39,22 @@ $hasil = array_filter($daftarTipe, fn($t) => $cari === ''
             <div class="kartu"><?= $foto((string) $t['gambar'], 'Foto ' . $t['nama_tipe']) ?>
                 <h3>Kamar <?= e($t['nama_tipe']) ?></h3><p><?= e($t['fasilitas_kamar']) ?></p></div>
         <?php endforeach; ?>
-        <div class="kartu"><?= $foto('Gym.jpeg', 'Foto gym & dapur') ?>
-            <h3>Gym &amp; Dapur Bersama</h3><p>Fasilitas bersama penghuni</p></div>
-    </div>
+        <div class="kartu">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+                <img src="images/Gym.jpeg"
+                    alt="Gym"
+                    class="foto"
+                    style="height: 110px; margin-bottom: 0;">
+                
+                <img src="images/Dapur%20bersama.png"
+                    alt="Dapur Bersama"
+                    class="foto"
+                    style="height: 110px; margin-bottom: 0;">
+            </div>
+            
+            <h3>Gym &amp; Dapur Bersama</h3>
+            <p>Fasilitas bersama penghuni</p>
+        </div>
 </section>
 <section class="blok tentang">
     <?php if (is_file('images/tur.mp4')): ?><video class="foto" src="images/tur.mp4" controls></video>
