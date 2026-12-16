@@ -46,7 +46,7 @@ $hasil = array_filter($daftarTipe, fn($t) => $cari === ''
                     class="foto"
                     style="height: 110px; margin-bottom: 0;">
                 
-                <img src="images/Dapur%20bersama.png"
+                <img src="images/Dapur_bersama.png"
                     alt="Dapur Bersama"
                     class="foto"
                     style="height: 110px; margin-bottom: 0;">
