@@ -1,10 +1,3 @@
--- =========================================================
--- DATABASE BARU DUATAN GUEST HOUSE
--- MySQL / MariaDB (Laragon). Aman dijalankan berulang:
--- database lama dihapus total lalu dibuat ulang dari nol.
--- Login: admin / admin123
--- =========================================================
-
 DROP DATABASE IF EXISTS db_duatan_guest_house;
 CREATE DATABASE db_duatan_guest_house
     CHARACTER SET utf8mb4
