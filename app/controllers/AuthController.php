@@ -1,4 +1,4 @@
- <?php
+ -<?php
 // Controller login dan logout.
 class AuthController extends Controller
 {
