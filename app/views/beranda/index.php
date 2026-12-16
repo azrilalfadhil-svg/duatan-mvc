@@ -39,7 +39,7 @@ $hasil = array_filter($daftarTipe, fn($t) => $cari === ''
             <div class="kartu"><?= $foto((string) $t['gambar'], 'Foto ' . $t['nama_tipe']) ?>
                 <h3>Kamar <?= e($t['nama_tipe']) ?></h3><p><?= e($t['fasilitas_kamar']) ?></p></div>
         <?php endforeach; ?>
-        <div class="kartu"><?= $foto('gym.jpg', 'Foto gym & dapur') ?>
+        <div class="kartu"><?= $foto('Gym.png', 'Foto gym & dapur') ?>
             <h3>Gym &amp; Dapur Bersama</h3><p>Fasilitas bersama penghuni</p></div>
     </div>
 </section>
