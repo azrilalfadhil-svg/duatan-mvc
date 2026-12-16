@@ -55,6 +55,7 @@ $hasil = array_filter($daftarTipe, fn($t) => $cari === ''
             <h3>Gym &amp; Dapur Bersama</h3>
             <p>Fasilitas bersama penghuni</p>
         </div>
+    </div>
 </section>
 <section class="blok tentang">
     <?php if (is_file('images/tur.mp4')): ?><video class="foto" src="images/tur.mp4" controls></video>
