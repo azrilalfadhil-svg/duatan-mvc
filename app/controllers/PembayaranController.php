@@ -2,12 +2,14 @@
 <?php
 class PembayaranController extends Controller
 {
+    // Menampilkan daftar pembayaran.
     public function daftar(): void
     {
         $this->autentikasi->wajibLogin();
 
         $daftar = [];
         $pesanError = '';
+
         try {
             $daftar = $this->aplikasi->modelPembayaran()->semuaDenganDetail();
         } catch (PDOException $e) {
@@ -15,11 +17,21 @@ class PembayaranController extends Controller
             $pesanError = 'Data pembayaran tidak dapat ditampilkan saat ini.';
         }
 
+        $csrf = $this->autentikasi->tokenCsrf();
+
         $judul = 'Data Pembayaran';
         $menuAktif = 'pembayaran';
-        $this->tampil('pembayaran/daftar', compact('judul', 'menuAktif', 'daftar', 'pesanError'));
+
+        $this->tampil('pembayaran/daftar', compact(
+            'judul',
+            'menuAktif',
+            'daftar',
+            'pesanError',
+            'csrf'
+        ));
     }
 
+    // Menampilkan dan memproses form pembayaran.
     public function form(): void
     {
         $this->autentikasi->wajibLogin();
@@ -57,7 +69,11 @@ class PembayaranController extends Controller
                     // File berhasil disimpan dan dicatat di database.
                     $pathBukti = null;
 
-                    $this->pesan('sukses', 'Pembayaran dicatat dengan status Pending.');
+                    $this->pesan(
+                        'sukses',
+                        'Pembayaran dicatat dengan status Pending.'
+                    );
+
                     $this->alihkan('pembayaran.php');
 
                 } catch (ValidasiException $e) {
@@ -121,7 +137,7 @@ class PembayaranController extends Controller
             throw new DataException('Ukuran bukti transfer maksimal 5 MB.');
         }
 
-        // Periksa tipe file berdasarkan MIME, bukan nama file.
+        // Periksa tipe file berdasarkan MIME.
         $finfo = finfo_open(FILEINFO_MIME_TYPE);
 
         if ($finfo === false) {
@@ -137,7 +153,7 @@ class PembayaranController extends Controller
             'application/pdf' => 'pdf'
         ];
 
-        if (!isset($tipeDiizinkan[$mime])) {
+        if ($mime === false || !isset($tipeDiizinkan[$mime])) {
             throw new DataException('Format file harus JPG, PNG, atau PDF.');
         }
 
@@ -181,13 +197,14 @@ class PembayaranController extends Controller
         }
     }
 
-    // Admin memverifikasi atau menolak pembayaran Pending. Hanya POST.
+    // Admin memverifikasi atau menolak pembayaran Pending.
     public function verifikasi(): void
     {
         $this->autentikasi->wajibLogin();
         $this->wajibPost('pembayaran.php');
 
         $id = Tampilan::ambilId($_POST['id'] ?? null);
+
         $keputusan = (isset($_POST['keputusan']) && is_string($_POST['keputusan']))
             ? $_POST['keputusan']
             : '';
