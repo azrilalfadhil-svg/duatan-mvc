@@ -1,3 +1,4 @@
+
 <?php
 // Menampilkan bukti transfer hanya untuk admin yang sudah login.
 require_once __DIR__ . '/../app/bootstrap.php';
@@ -20,6 +21,7 @@ if ($id === null) {
     exit('ID pembayaran tidak valid.');
 }
 
+// Ambil data pembayaran.
 try {
     $pembayaran = $aplikasi->modelPembayaran()->cariById($id);
 } catch (PDOException $e) {
@@ -56,11 +58,23 @@ if (
     exit('File bukti transfer tidak ditemukan.');
 }
 
-// Tentukan MIME file.
+// Periksa tipe file menggunakan MIME.
 $finfo = finfo_open(FILEINFO_MIME_TYPE);
+
+if ($finfo === false) {
+    http_response_code(500);
+    exit('File tidak dapat diperiksa.');
+}
+
 $mime = finfo_file($finfo, $lokasiFile);
 finfo_close($finfo);
 
+if ($mime === false) {
+    http_response_code(415);
+    exit('Tipe file tidak dapat dikenali.');
+}
+
+// Batasi format file yang boleh ditampilkan.
 $tipeDiizinkan = [
     'image/jpeg',
     'image/png',
@@ -80,4 +94,3 @@ header('Cache-Control: private, no-store');
 
 readfile($lokasiFile);
 exit;
-
